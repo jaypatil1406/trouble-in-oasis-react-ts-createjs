@@ -1,34 +1,9 @@
-
-/**
- * ============================================================
- * TROUBLE IN THE OASIS
- * CreateJS Animation Library
- *
- * Composition ID : OASIS001
- * Resolution     : 1920 x 1080
- * Frame Rate     : 24 FPS
- *
- * Hand-written CreateJS composition following the
- * dummy-animation.js pattern.
- *
- * React controller owns the Stage and Ticker.
- * ============================================================
- */
-
 (function (createjs, an) {
     'use strict';
-
-    // ========================================================
-    // 01. LIBRARY INITIALIZATION
-    // ========================================================
 
     const lib = {};
     const img = {};
     const ss = {};
-
-    // ========================================================
-    // 02. ANIMATION CONFIGURATION
-    // ========================================================
 
     const GAME_WIDTH = 1920;
     const GAME_HEIGHT = 1080;
@@ -38,10 +13,6 @@
     const IMAGE_PATH = './assets/images/';
 
     const DRAG_WIDTH = 135;
-
-    // ========================================================
-    // 03. SCENERY AND ASSET MANIFEST
-    // ========================================================
 
     const scenery = [
         'Cracked Desert Dunes with Lone Rock.png',
@@ -88,10 +59,6 @@
         preloads: [],
     };
 
-    // ========================================================
-    // 04. BITMAP SYMBOL
-    // ========================================================
-
     lib.ImageSymbol = function (image) {
         createjs.Bitmap.call(this, image);
     };
@@ -102,10 +69,6 @@
 
     lib.ImageSymbol.prototype.constructor =
         lib.ImageSymbol;
-
-    // ========================================================
-    // 05. MOVIECLIP SYMBOL FACTORY
-    // ========================================================
 
     function createMovieClipSymbol(
         name,
@@ -138,8 +101,6 @@
 
             const bitmap = this.imageSymbol;
 
-            // Animated MovieClip
-
             if (frames > 1) {
                 bitmap.alpha = 0;
                 bitmap.y = -risePixels;
@@ -159,11 +120,7 @@
                 );
 
                 this.gotoAndStop(0);
-            }
-
-            // Static MovieClip
-
-            else {
+            } else {
                 bitmap.alpha = 1;
                 bitmap.visible = true;
 
@@ -180,10 +137,6 @@
         lib[name].prototype.constructor =
             lib[name];
     }
-
-    // ========================================================
-    // 06. INDIVIDUAL MOVIECLIP SYMBOLS
-    // ========================================================
 
     createMovieClipSymbol(
         'Fox',
@@ -218,10 +171,6 @@
         'Cracked Desert Dunes with Lone Rock.png'
     );
 
-    // ========================================================
-    // 07. MAIN OASIS SCENE MOVIECLIP
-    // ========================================================
-
     lib.OasisScene = function () {
         createjs.MovieClip.call(this, {
             mode: createjs.MovieClip.INDEPENDENT,
@@ -229,20 +178,11 @@
             framerate: FPS,
         });
 
-        // Background layer
-
         this.base = new createjs.Container();
-
-        // Placed objects layer
 
         this.objects = new createjs.Container();
 
-        // Dragged objects layer
-
         this.floating = new createjs.Container();
-
-        // Persistent scene layers.
-        // Do not manage dynamic layers through the timeline.
 
         this.addChild(
             this.base,
@@ -259,10 +199,6 @@
 
     lib.OasisScene.prototype.constructor =
         lib.OasisScene;
-
-    // ========================================================
-    // 08. IMAGE REGISTRATION
-    // ========================================================
 
     function registerImages(images) {
         for (const [file, image] of images) {
@@ -283,10 +219,6 @@
 
         return image;
     }
-
-    // ========================================================
-    // 09. BITMAP RENDERING HELPERS
-    // ========================================================
 
     function createBitmap(
         context,
@@ -332,14 +264,8 @@
         context.all.delete(bitmap);
     }
 
-    // ========================================================
-    // 10. BACKGROUND CREATION
-    // ========================================================
-
     function createBackground(context) {
         const { base } = context;
-
-        // Dry desert
 
         const dry = createBitmap(
             context,
@@ -350,8 +276,6 @@
             base
         );
 
-        // Wet desert
-
         const wet = createBitmap(
             context,
             scenery[1],
@@ -361,14 +285,10 @@
             base
         );
 
-        // Fit background height
-
         for (const background of [dry, wet]) {
             background.scaleY =
                 GAME_HEIGHT / background.image.height;
         }
-
-        // Dry vegetation
 
         const yellow = createBitmap(
             context,
@@ -379,8 +299,6 @@
             base
         );
 
-        // Green vegetation
-
         const green = createBitmap(
             context,
             'Group3.png',
@@ -389,8 +307,6 @@
             600,
             base
         );
-
-        // Yellow colour filter
 
         yellow.filters = [
             new createjs.ColorFilter(
@@ -412,8 +328,6 @@
             yellow.image.height
         );
 
-        // Sun
-
         const sun = createBitmap(
             context,
             'sun.png',
@@ -423,8 +337,6 @@
             base
         );
 
-        // Oasis pond
-
         const pond = createBitmap(
             context,
             'Oasis.png',
@@ -433,8 +345,6 @@
             810,
             base
         );
-
-        // Initial visibility
 
         dry.alpha = 1;
         yellow.alpha = 1;
@@ -454,10 +364,6 @@
             pond,
         };
     }
-
-    // ========================================================
-    // 11. OASIS TRANSITION ANIMATION
-    // ========================================================
 
     function animateOasis(context) {
         const {
@@ -489,10 +395,6 @@
             );
         }
     }
-
-    // ========================================================
-    // 12. RESET OASIS BACKGROUND
-    // ========================================================
 
     function resetOasis(context) {
         const {
@@ -527,10 +429,6 @@
         sun.alpha = 0.55;
     }
 
-    // ========================================================
-    // 13. ROCK PLACEMENT CONFIGURATION
-    // ========================================================
-
     const ROCK_POSITIONS = [
         {
             x: 1450,
@@ -549,10 +447,6 @@
         },
     ];
 
-    // ========================================================
-    // 14. THREE ROCKS ANIMATION
-    // ========================================================
-
     function animateRocks(context) {
         const rockImage = getImage(
             context,
@@ -569,20 +463,14 @@
                 const delayFrames = index * 5;
                 const risePixels = 40 / scale;
 
-                // Create independent MovieClip
-
                 const rock = new lib.Rocks(
                     rockImage,
                     delayFrames,
                     risePixels
                 );
 
-                // Set position
-
                 rock.x = position.x;
                 rock.y = position.y;
-
-                // Set scale
 
                 rock.scaleX = scale;
                 rock.scaleY = scale;
@@ -590,17 +478,11 @@
                 rock.alpha = 1;
                 rock.visible = true;
 
-                // Add to persistent objects layer
-
                 context.objects.addChild(rock);
-
-                // Track each rock separately
 
                 context.all.add(rock);
 
                 rocks.push(rock);
-
-                // Play after adding to scene
 
                 rock.gotoAndPlay(0);
             }
@@ -609,19 +491,11 @@
         context.placed.set('rocks', rocks);
     }
 
-    // ========================================================
-    // 15. OBJECT MOVIECLIP MAPPING
-    // ========================================================
-
     const MOVIECLIP_SYMBOLS = {
         fox: lib.Fox,
         oryx: lib.Oryx,
         tree: lib.GhafTree,
     };
-
-    // ========================================================
-    // 16. PLACE GAME OBJECTS
-    // ========================================================
 
     function placeObject(context, item) {
         if (!item || !item.target) {
@@ -641,8 +515,6 @@
             MOVIECLIP_SYMBOLS[item.id];
 
         let placedObject;
-
-        // Place MovieClip symbol
 
         if (Symbol) {
             const clip = new Symbol(image);
@@ -667,11 +539,7 @@
             context.all.add(clip);
 
             placedObject = clip;
-        }
-
-        // Place normal Bitmap
-
-        else {
+        } else {
             const bitmap = createBitmap(
                 context,
                 item.file,
@@ -688,8 +556,6 @@
             placedObject = bitmap;
         }
 
-        // Track placed object
-
         context.placed.set(
             item.id,
             [placedObject]
@@ -697,10 +563,6 @@
 
         return true;
     }
-
-    // ========================================================
-    // 17. REMOVE PLACED OBJECT
-    // ========================================================
 
     function removePlacedObject(context, id) {
         const placedObjects =
@@ -724,10 +586,6 @@
         }
     }
 
-    // ========================================================
-    // 18. DRAG AND DROP - CREATE GHOST
-    // ========================================================
-
     function createGhost(context, item, point) {
         const draggedBitmap = createBitmap(
             context,
@@ -738,8 +596,6 @@
             context.floating
         );
 
-        // Registration point at image centre
-
         draggedBitmap.regX =
             draggedBitmap.image.width / 2;
 
@@ -748,8 +604,6 @@
 
         draggedBitmap.alpha = 1;
         draggedBitmap.visible = true;
-
-        // Keep dragged object above placed objects
 
         context.floating.setChildIndex(
             draggedBitmap,
@@ -761,10 +615,6 @@
         return draggedBitmap;
     }
 
-    // ========================================================
-    // 19. DRAG AND DROP - MOVE GHOST
-    // ========================================================
-
     function moveGhost(context, bitmap, point) {
         if (!bitmap || context.disposed) {
             return;
@@ -775,10 +625,6 @@
 
         context.stage.update();
     }
-
-    // ========================================================
-    // 20. DRAG AND DROP - FINISH ANIMATION
-    // ========================================================
 
     function finishDrag(
         context,
@@ -802,8 +648,6 @@
 
         let completed = false;
 
-        // Complete the drag exactly once
-
         function completeDrop() {
             if (completed || context.disposed) {
                 return;
@@ -812,8 +656,6 @@
             completed = true;
 
             try {
-                // React updates the placement state
-
                 if (typeof done === 'function') {
                     done();
                 }
@@ -823,8 +665,6 @@
                 context.stage.update();
             }
         }
-
-        // Oasis uses its background transition
 
         if (valid && item.id === 'oasis') {
             completeDrop();
@@ -839,8 +679,6 @@
             : 1;
 
         let properties;
-
-        // Valid drop animation
 
         if (valid && target) {
             properties = {
@@ -860,11 +698,7 @@
 
                 alpha: 1,
             };
-        }
-
-        // Invalid drop animation
-
-        else {
+        } else {
             properties = {
                 ...start,
                 alpha: 0,
@@ -884,10 +718,6 @@
             .call(completeDrop);
     }
 
-    // ========================================================
-    // 21. SCENE SYNCHRONIZATION
-    // ========================================================
-
     function syncScene(context, ids) {
         if (context.disposed) {
             return;
@@ -895,15 +725,11 @@
 
         const nextIds = new Set(ids);
 
-        // Remove objects that are no longer placed
-
         for (const id of context.rendered) {
             if (!nextIds.has(id)) {
                 removePlacedObject(context, id);
             }
         }
-
-        // Add newly placed objects
 
         for (const id of nextIds) {
             if (context.rendered.has(id)) {
@@ -911,8 +737,6 @@
             }
 
             try {
-                // Oasis background animation
-
                 if (id === 'oasis') {
                     animateOasis(context);
 
@@ -920,8 +744,6 @@
 
                     continue;
                 }
-
-                // Three rocks animation
 
                 if (id === 'rocks') {
                     animateRocks(context);
@@ -931,8 +753,6 @@
                     continue;
                 }
 
-                // Find the selected game object
-
                 const item = context.items.find(
                     (item) => item.id === id
                 );
@@ -940,8 +760,6 @@
                 if (!item || !item.target) {
                     continue;
                 }
-
-                // Render and register the object
 
                 const placed = placeObject(
                     context,
@@ -962,10 +780,6 @@
 
         context.stage.update();
     }
-
-    // ========================================================
-    // 22. SCENE API
-    // ========================================================
 
     function createSceneAPI(context) {
         return {
@@ -1020,18 +834,12 @@
         };
     }
 
-    // ========================================================
-    // 23. SCENE CLEANUP
-    // ========================================================
-
     function disposeScene(context) {
         if (context.disposed) {
             return;
         }
 
         context.disposed = true;
-
-        // Remove active tweens and stop MovieClips
 
         for (const object of context.all) {
             createjs.Tween.removeTweens(object);
@@ -1047,19 +855,13 @@
             }
         }
 
-        // Remove all scene children
-
         context.base.removeAllChildren();
         context.objects.removeAllChildren();
         context.floating.removeAllChildren();
 
-        // Clear tracking collections
-
         context.all.clear();
         context.rendered.clear();
         context.placed.clear();
-
-        // Remove root MovieClip
 
         context.stage.removeChild(
             context.root
@@ -1068,20 +870,12 @@
         context.stage.update();
     }
 
-    // ========================================================
-    // 24. MAIN SCENE BUILDER
-    // ========================================================
-
     lib.buildScene = function (
         stage,
         images,
         items
     ) {
-        // Register loaded images
-
         registerImages(images);
-
-        // Create main MovieClip
 
         const root = new lib.OasisScene();
 
@@ -1090,8 +884,6 @@
             objects,
             floating,
         } = root;
-
-        // Create scene context
 
         const context = {
             stage,
@@ -1111,20 +903,12 @@
             disposed: false,
         };
 
-        // Initialize background
-
         context.background =
             createBackground(context);
 
-        // Add main scene to Stage
-
         stage.addChild(root);
 
-        // Initialize public scene API
-
         const scene = createSceneAPI(context);
-
-        // Render initial scene
 
         stage.update();
 
@@ -1136,10 +920,6 @@
             },
         };
     };
-
-    // ========================================================
-    // 25. ADOBEAN COMPOSITION REGISTRATION
-    // ========================================================
 
     an.compositions = an.compositions || {};
 
@@ -1156,10 +936,6 @@
             return ss;
         },
     };
-
-    // ========================================================
-    // 26. GET COMPOSITION
-    // ========================================================
 
     an.getComposition =
         an.getComposition ||
